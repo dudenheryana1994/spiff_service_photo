@@ -1,0 +1,15 @@
+services:
+  spiff_service_photo:
+    container_name: spiff_service_photo
+    build: .
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "7040:7040"
+    networks:
+      - spiff_net
+
+networks:
+  spiff_net:
+    external: true
